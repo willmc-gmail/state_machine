@@ -1,0 +1,28 @@
+#ifndef STATE_MACHINE_H
+#define STATE_MACHINE_H
+
+typedef enum {
+    STATE_POWERSAVE,
+    STATE_ADV,
+    STATE_BLE_TRANSITION,
+    STATE_BLE_RANGING,
+    STATE_UWB_TRANSITION,
+    STATE_UWB_RANGING,
+    STATE_DRIVING,
+    STATE_DRIVECHECK
+} State;
+
+typedef enum {
+    EVENT_TIMEOUT,
+    EVENT_KEY_IN_RANGE,
+    EVENT_KEY_OUT_RANGE,
+    EVENT_UWB_READY,
+    EVENT_BLE_READY,
+    EVENT_DRIVE_START,
+    EVENT_DRIVE_STOP
+} Event;
+
+void initStateMachine();
+void handleEvent(Event e);
+
+#endif
