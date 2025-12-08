@@ -36,6 +36,15 @@ void handleEvent(Event e) {
                 printf("Transition to UWB_Transition\n");
             }
             break;
+        case STATE_BLE_IDLE:
+            if (e == EVENT_UWB_READY) {
+                currentState = STATE_UWB_TRANSITION;
+                printf("Transition: BLE_IDLE -> UWB_TRANSITION\n");
+            } else if (e == EVENT_KEY_OUT_RANGE) {
+                currentState = STATE_POWERSAVE;
+                printf("Transition: BLE_IDLE -> POWERSAVE\n");
+            }
+            break;
         case STATE_UWB_TRANSITION:
             if(e == EVENT_TIMEOUT) {
                 currentState = STATE_UWB_RANGING;
@@ -60,5 +69,13 @@ void handleEvent(Event e) {
                 printf("Transition to PowerSave\n");
             }
             break;
+    }
+}
+
+void checkStateActions() {
+    if(currentState == STATE_ADV) {
+        getchar(); // Simulate waiting for user input
+        printf("www-check-www-check-www-check-Exiting ADV state-www-check-www-check\n");
+        
     }
 }
